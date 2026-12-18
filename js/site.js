@@ -223,12 +223,7 @@
 
   function brandMark(size) {
     const w = size || 52;
-    return `<svg class="brand-mark" width="${w}" height="${w}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      <circle cx="32" cy="32" r="30" stroke="#e2a33e" stroke-width="1.6" opacity=".55"/>
-      <path d="M32 8l7 12 13 2-9.5 9.6 2.4 13.4L32 39l-12.9 6 2.4-13.4L12 22l13-2z" fill="#103a38" stroke="#e2a33e" stroke-width="1.4"/>
-      <path d="M32 22c3.6 2.4 5.4 5.4 5.4 9S35.6 37.6 32 40c-3.6-2.4-5.4-5.4-5.4-9s1.8-6.6 5.4-9z" fill="#e2a33e" opacity=".92"/>
-      <circle cx="32" cy="31" r="2.4" fill="#0b2c2b"/>
-    </svg>`;
+    return `<img class="brand-mark" src="img/brand/mark.svg" width="${w}" height="${w}" alt="" aria-hidden="true" />`;
   }
 
   window.SAFAR = { Fmt, Cart, toast, productCard, bindAddButtons, renderChrome, I, socialIcon, brandMark };
