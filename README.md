@@ -11,16 +11,16 @@ palette with a Persian ornament motif, real photography, and a real backend.
 
 | Layer | Where | Notes |
 | --- | --- | --- |
-| Frontend | `public/` | Static HTML + CSS + vanilla JS, RTL, no build step. Ten pages: home, shop, product, cart, checkout, order tracking, contact, about, customer login, admin. |
-| Data layer | `public/js/api.js` | The only place that talks to data. Calls `${window.API_BASE}/api/safar/...` when `API_BASE` is set, otherwise uses the seeded module (`public/js/seed.js`) and `localStorage`. Any failed request also falls back, so the demo never goes down. |
+| Frontend | repo root (`index.html`, `css/`, `js/`, `img/`) | Static HTML + CSS + vanilla JS, RTL, no build step. Ten pages: home, shop, product, cart, checkout, order tracking, contact, about, customer login, admin. |
+| Data layer | `js/api.js` | The only place that talks to data. Calls `${window.API_BASE}/api/safar/...` when `API_BASE` is set, otherwise uses the seeded module (`js/seed.js`) and `localStorage`. Any failed request also falls back, so the demo never goes down. |
 | Backend | `server/` | Node.js + Express + Mongoose. Real models, real REST API, JWT auth, bcrypt passwords. |
 | Seed | `server/seed.js` | Seeds categories, products, hero slides, promo banners, branches, reviews, users, sample orders, sample messages and newsletter subscribers from the same module the frontend uses. |
-| Admin | `public/admin.html` | Behind a login. Orders (with status changes), contact messages, newsletter subscribers, product/stock table, KPIs. |
+| Admin | `admin.html` | Behind a login. Orders (with status changes), contact messages, newsletter subscribers, product/stock table, KPIs. |
 
 ### The live demo runs on seeded data
 
 The deployed site is static on GitHub Pages. There is **no server behind it**: products, prices,
-ratings, branches and banners come from `public/js/seed.js` through the data layer, and orders,
+ratings, branches and banners come from `js/seed.js` through the data layer, and orders,
 messages and newsletter signups are stored in the visitor's browser (`localStorage`), so the whole
 flow — add to cart, checkout, order tracking, admin view — really works for anyone who opens the link.
 The Express + MongoDB app in `server/` exposes exactly the same routes and shapes, so pointing
@@ -32,7 +32,7 @@ The Express + MongoDB app in `server/` exposes exactly the same routes and shape
 npm install
 
 # 1) frontend only (seeded demo, no database)
-npx serve public            # or: python3 -m http.server 8080 --directory public
+npx serve .            # or: python3 -m http.server 8080 --directory .
 
 # 2) full stack with a local MongoDB
 cp .env.example .env        # set MONGODB_URI + DB_NAME
@@ -43,7 +43,7 @@ npm start                   # http://localhost:4000 (site + API)
 npm run local
 ```
 
-To make the static frontend use the live API, set one constant in `public/js/config.js`:
+To make the static frontend use the live API, set one constant in `js/config.js`:
 
 ```js
 window.API_BASE = "https://your-api-host";   // empty string = seeded demo
@@ -89,6 +89,6 @@ stock; 3 hero slides; 4 promo banners; 16 category tiles (8 primary + 8 best-sel
 
 ## Notes
 
-- Photography: Unsplash (free license), downloaded into `public/img/` so the repo is self-contained.
+- Photography: Unsplash (free license), downloaded into `img/` so the repo is self-contained.
 - No placeholder shapes or icon stand-ins: every image slot holds a real photograph.
 - The brand, wordmark and ornament are original; nothing is copied from the reference site.

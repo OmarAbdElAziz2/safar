@@ -20,6 +20,7 @@
   }
 
   const session = API.session();
+  if (session && session.role === "admin" && session.token) { location.replace("admin.html"); return; }
   if (session && session.token) { showAccount(session.token).catch(() => API.clearSession()); }
 
   document.getElementById("login-form").addEventListener("submit", async (e) => {

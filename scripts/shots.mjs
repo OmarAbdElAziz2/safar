@@ -1,0 +1,14 @@
+import puppeteer from "puppeteer-core";
+const BASE = process.argv[2];
+const b = await puppeteer.launch({ executablePath: "/usr/bin/google-chrome", headless: "new", args: ["--no-sandbox", "--hide-scrollbars"] });
+const p = await b.newPage();
+await p.setViewport({ width: 1440, height: 900 });
+await p.goto(BASE, { waitUntil: "networkidle2" });
+await new Promise((r) => setTimeout(r, 1200));
+await p.screenshot({ path: "/downloads/full-home.png", fullPage: true });
+await p.setViewport({ width: 390, height: 844, isMobile: true, deviceScaleFactor: 2 });
+await p.goto(BASE, { waitUntil: "networkidle2" });
+await new Promise((r) => setTimeout(r, 1200));
+await p.screenshot({ path: "/downloads/full-mobile.png", fullPage: true });
+await b.close();
+console.log("shots done");

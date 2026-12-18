@@ -15,7 +15,7 @@ let srvOut = ""; srv.stdout.on("data", (d) => (srvOut += d)); srv.stderr.on("dat
 await new Promise((r) => setTimeout(r, 2500));
 
 const B = "http://127.0.0.1:4100/api/safar";
-const j = async (p, o) => { const r = await fetch(B + p, { headers: { "Content-Type": "application/json" }, ...o, body: o && o.body ? JSON.stringify(o.body) : undefined }); return { status: r.status, body: await r.json() }; };
+const j = async (p, o = {}) => { const r = await fetch(B + p, { ...o, headers: { "Content-Type": "application/json", ...(o.headers || {}) }, body: o.body ? JSON.stringify(o.body) : undefined }); return { status: r.status, body: await r.json() }; };
 const ok = (l, c, x = "") => console.log((c ? "PASS " : "FAIL ") + l + (x ? " — " + x : ""));
 
 const site = await j("/site");

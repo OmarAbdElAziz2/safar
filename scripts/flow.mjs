@@ -9,7 +9,7 @@ const localStorage = {
 const window = { localStorage, btoa: (s) => Buffer.from(s, "binary").toString("base64"), atob: (s) => Buffer.from(s, "base64").toString("binary") };
 window.window = window;
 const ctx = vm.createContext({ window, localStorage, btoa: window.btoa, atob: window.atob, console, fetch: undefined, Date, Math, JSON, URLSearchParams, Intl, setTimeout });
-for (const f of ["public/js/seed.js", "public/js/api.js"]) vm.runInContext(fs.readFileSync(f, "utf8"), ctx, { filename: f });
+for (const f of ["js/seed.js", "js/api.js"]) vm.runInContext(fs.readFileSync(f, "utf8"), ctx, { filename: f });
 const API = window.SAFAR_API;
 const ok = (label, cond, extra = "") => console.log((cond ? "PASS " : "FAIL ") + label + (extra ? " — " + extra : ""));
 

@@ -14,8 +14,8 @@ function createApp() {
      this line is simply unused (the service owns its own prefix). */
   app.use("/api/safar", require("./routes"));
 
-  /* Static frontend (used for local development only; the live demo is on Pages). */
-  app.use(express.static(path.join(__dirname, "..", "public")));
+  /* Static frontend at the repo root (the live demo is served from the repo root by GitHub Pages). */
+  app.use(express.static(path.join(__dirname, "..")));
   app.get("/api", (req, res) => res.json({ service: "safar", endpoints: "/api/safar/*" }));
   return app;
 }

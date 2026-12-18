@@ -153,8 +153,8 @@
         ${brandMark()}
       </a>
       <form class="search" role="search" id="search-form">
-        <input type="search" name="q" placeholder="جستجو در محصولات، سوغات شهرها و هدایا…" aria-label="جستجو">
         <button type="submit" aria-label="جستجو">${I.search}</button>
+        <input type="search" name="q" placeholder="جستجو در محصولات، سوغات شهرها و هدایا…" aria-label="جستجو">
       </form>
       <div class="header-actions">
         <a class="cart-btn" href="cart.html">
