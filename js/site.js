@@ -41,6 +41,8 @@
     },
     time: (iso) => { try { return new Intl.DateTimeFormat("fa-IR", { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso)); } catch (e) { return ""; } },
     off: (p) => (p.oldPrice && p.oldPrice > p.price ? Math.round((1 - p.price / p.oldPrice) * 100) : 0),
+    digits: (v) => String(v == null ? "" : v).replace(/[0-9]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]),
+    phone: (v) => Fmt.digits(String(v || "").replace(/\s+/g, " ")),
     stars: (rating) => {
       let out = '<span class="stars">';
       for (let i = 1; i <= 5; i++) out += `<span style="opacity:${rating >= i - 0.25 ? 1 : 0.28}">${I.star}</span>`;
@@ -131,7 +133,7 @@
       <div class="topbar-meta">
         <span>امروز، ${new Intl.DateTimeFormat("fa-IR", { weekday: "long", day: "numeric", month: "long" }).format(new Date())}</span>
         <span class="topbar-sep"></span>
-        <span>${I.phone} ${site.phoneFa}</span>
+        <span dir="ltr">${I.phone} ${Fmt.phone(site.phone || site.phoneFa)}</span>
       </div>
       <div class="topbar-links">
         <a href="order.html">پیگیری سفارش</a>
@@ -192,13 +194,13 @@
               <span class="brand-text"><span class="brand-name">${site.brand}</span><span class="brand-tag">${site.tagline}</span></span>
               ${brandMark(44)}
             </div>
-            <p>${site.address}<br>${site.phoneFa}</p>
+            <p>${site.address}<br><span dir="ltr">${Fmt.phone(site.phone || site.phoneFa)}</span></p>
             <div class="socials">${site.socials.map((s) => `<a href="${s.url}" target="_blank" rel="noopener" aria-label="${s.label}">${socialIcon[s.key] || ""}</a>`).join("")}</div>
           </div>
         </div>
         <div class="footer-bottom">
           <span>کلیه حقوق مادی و معنوی این سایت متعلق به ${site.brand} است.</span>
-          <span>طراحی و توسعه: ${site.brand} Studio</span>
+          <span>طراحی و توسعه <a href="https://github.com/OmarAbdElAziz2" target="_blank" rel="noopener">Omar Abdelaziz</a></span>
         </div>
       </div>`;
 

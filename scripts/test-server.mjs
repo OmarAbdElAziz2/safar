@@ -44,6 +44,23 @@ const ov = await j("/admin/overview", { headers: { Authorization: "Bearer " + al
 ok("GET /admin/overview", ov.body.orders.length === 4, "orders=" + ov.body.orders.length + " msgs=" + ov.body.messages.length);
 const patch = await j("/admin/orders/" + ov.body.orders[0]._id, { method: "PATCH", headers: { Authorization: "Bearer " + al.body.token }, body: { status: "confirmed" } });
 ok("PATCH /admin/orders/:id", patch.body.order.status === "confirmed");
+const H = { Authorization: "Bearer " + al.body.token };
+const np = await j("/admin/products", { method: "POST", headers: H, body: { name: "محصول تست", category: "saffron", price: 123000, stock: 5, image: "img/honey.jpg" } });
+ok("POST /admin/products", np.status === 201 && np.body.product.slug, np.body.product && np.body.product.slug);
+const ep = await j("/admin/products/" + np.body.product.slug, { method: "PATCH", headers: H, body: { price: 150000 } });
+ok("PATCH /admin/products/:slug", ep.body.product.price === 150000);
+const dp = await j("/admin/products/" + np.body.product.slug, { method: "DELETE", headers: H });
+ok("DELETE /admin/products/:slug", dp.body.deleted === true);
+const nb = await j("/admin/branches", { method: "POST", headers: H, body: { city: "یزد", name: "شعبه تست", address: "خیابان تست پلاک ۱", phone: "035-36220000" } });
+ok("POST /admin/branches", nb.status === 201);
+const db = await j("/admin/branches/" + nb.body.branch.id, { method: "DELETE", headers: H });
+ok("DELETE /admin/branches/:id", db.body.deleted === true);
+const st = await j("/admin/settings", { method: "PATCH", headers: H, body: { phone: "021-91007777" } });
+ok("PATCH /admin/settings", st.body.settings.phone === "021-91007777");
+const site2 = await j("/site");
+ok("settings reach GET /site", site2.body.site.phone === "021-91007777");
+const ov2 = await j("/admin/overview", { headers: H });
+ok("overview carries content collections", Array.isArray(ov2.body.categories) && Array.isArray(ov2.body.reviews) && Boolean(ov2.body.settings));
 const html = await fetch("http://127.0.0.1:4100/index.html");
 ok("static index served", html.status === 200);
 

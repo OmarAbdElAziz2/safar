@@ -15,7 +15,7 @@ palette with a Persian ornament motif, real photography, and a real backend.
 | Data layer | `js/api.js` | The only place that talks to data. Calls `${window.API_BASE}/api/safar/...` when `API_BASE` is set, otherwise uses the seeded module (`js/seed.js`) and `localStorage`. Any failed request also falls back, so the demo never goes down. |
 | Backend | `server/` | Node.js + Express + Mongoose. Real models, real REST API, JWT auth, bcrypt passwords. |
 | Seed | `server/seed.js` | Seeds categories, products, hero slides, promo banners, branches, reviews, users, sample orders, sample messages and newsletter subscribers from the same module the frontend uses. |
-| Admin | `admin.html` | Behind a login. Orders (with status changes), contact messages, newsletter subscribers, product/stock table, KPIs. |
+| Admin | `admin.html` | Behind a login. A full dashboard: orders with status changes, and create / edit / delete over products, categories, branches, reviews, plus site settings (name, phone, address, hours, shipping note). Field validation, a confirmation before every delete, and every change persists and is re-read by the site. |
 
 ### The live demo runs on seeded data
 
@@ -70,11 +70,22 @@ POST   /api/safar/auth/login           { email, password } -> { token, user }
 POST   /api/safar/auth/register
 GET    /api/safar/auth/me              Bearer token -> { user, orders }
 POST   /api/safar/admin/login          { email, password } -> { token }
-GET    /api/safar/admin/overview       Bearer admin -> orders, messages, subscribers, products, stats
+GET    /api/safar/admin/overview       Bearer admin -> orders, messages, subscribers, products,
+                                       categories, branches, reviews, settings, stats
 PATCH  /api/safar/admin/orders/:id     { status }
 PATCH  /api/safar/admin/messages/:id   marks read
 GET    /api/safar/admin/products
+
+# admin content CRUD (all Bearer admin)
+POST   /api/safar/admin/products            PATCH /admin/products/:slug      DELETE /admin/products/:slug
+POST   /api/safar/admin/categories          PATCH /admin/categories/:slug    DELETE /admin/categories/:slug?group=
+POST   /api/safar/admin/branches            PATCH /admin/branches/:id        DELETE /admin/branches/:id
+POST   /api/safar/admin/reviews             PATCH /admin/reviews/:id         DELETE /admin/reviews/:id
+PATCH  /api/safar/admin/settings            POST  /admin/reset               (restore seeded content)
 ```
+
+Site settings are stored in MongoDB in a single `Setting` document (key `site`) and are what `GET /site`
+returns, so an admin change to the shop name, phone, address or hours reaches every page.
 
 Prices are stored in Toman as integers and rendered with Persian digits and thousand separators.
 Order totals are computed server-side from database prices; the client never sends money values.
@@ -92,3 +103,9 @@ stock; 3 hero slides; 4 promo banners; 16 category tiles (8 primary + 8 best-sel
 - Photography: Unsplash (free license), downloaded into `img/` so the repo is self-contained.
 - No placeholder shapes or icon stand-ins: every image slot holds a real photograph.
 - The brand, wordmark and ornament are original; nothing is copied from the reference site.
+- The footer of every page credits the work: «طراحی و توسعه Omar Abdelaziz», linked to
+  https://github.com/OmarAbdElAziz2 .
+- Persian copy, numerals, dates and prices follow fa-IR conventions: Persian digits, the Arabic thousands
+  separator (٬), Toman after the amount, Persian comma (،) and semicolon (؛), and phone numbers kept in
+  Latin digits inside a `dir="ltr"` span so they never reorder in an RTL line. No letter-spacing is applied
+  to Persian text; only the Latin wordmark and taglines are tracked.

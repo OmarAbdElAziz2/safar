@@ -12,6 +12,7 @@ const Order = require("../models/Order");
 const Message = require("../models/Message");
 const Subscriber = require("../models/Subscriber");
 const User = require("../models/User");
+const Setting = require("../models/Setting");
 const seedData = require("../data");
 
 const router = express.Router();
@@ -22,8 +23,14 @@ const FREE_SHIPPING_FROM = 2000000;
 router.get("/health", (req, res) => res.json({ ok: true, service: "safar", time: new Date().toISOString() }));
 
 /* ---------- catalogue ---------- */
+async function settings() {
+  const row = await Setting.findOne({ key: "site" }).lean();
+  return row ? row.data : seedData.site;
+}
+
 router.get("/site", wrap(async (req, res) => {
-  const [categories, banners, heroSlides, branches, reviews, featured] = await Promise.all([
+  const [site, categories, banners, heroSlides, branches, reviews, featured] = await Promise.all([
+    settings(),
     Category.find().sort({ order: 1 }).lean(),
     Banner.find().lean(),
     HeroSlide.find().sort({ order: 1 }).lean(),
@@ -32,7 +39,7 @@ router.get("/site", wrap(async (req, res) => {
     Product.find({ featured: true }).sort({ sold: -1 }).limit(6).lean()
   ]);
   res.json({
-    site: seedData.site,
+    site,
     heroSlides: heroSlides.map(({ _id, __v, createdAt, updatedAt, ...s }) => s),
     categories: {
       primary: categories.filter((c) => c.group === "primary").map(({ _id, __v, ...c }) => c),
@@ -158,17 +165,21 @@ router.post("/admin/login", wrap(async (req, res) => {
 }));
 
 router.get("/admin/overview", auth(true), adminOnly, wrap(async (req, res) => {
-  const [orders, messages, subscribers, products] = await Promise.all([
+  const [orders, messages, subscribers, products, categories, branches, reviews, site] = await Promise.all([
     Order.find().sort({ createdAt: -1 }).limit(200).lean(),
     Message.find().sort({ createdAt: -1 }).limit(200).lean(),
     Subscriber.find().sort({ createdAt: -1 }).limit(200).lean(),
-    Product.find().sort({ sold: -1 }).lean()
+    Product.find().sort({ sold: -1 }).lean(),
+    Category.find().sort({ order: 1 }).lean(),
+    Branch.find().lean(),
+    Review.find().lean(),
+    settings()
   ]);
   const revenue = orders.filter((o) => o.status !== "canceled").reduce((s, o) => s + o.total, 0);
   const counts = {};
   orders.forEach((o) => o.items.forEach((i) => { counts[i.name] = (counts[i.name] || 0) + i.qty; }));
   const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([name, qty]) => ({ name, qty }));
-  res.json({ orders, messages, subscribers, products, stats: { orders: orders.length, revenue, messages: messages.filter((m) => m.status === "new").length, subscribers: subscribers.length, top } });
+  res.json({ orders, messages, subscribers, products, categories, branches, reviews, settings: site, stats: { orders: orders.length, revenue, messages: messages.filter((m) => m.status === "new").length, subscribers: subscribers.length, top } });
 }));
 
 router.patch("/admin/orders/:id", auth(true), adminOnly, wrap(async (req, res) => {
@@ -188,6 +199,99 @@ router.patch("/admin/messages/:id", auth(true), adminOnly, wrap(async (req, res)
 
 router.get("/admin/products", auth(true), adminOnly, wrap(async (req, res) => {
   res.json({ products: await Product.find().sort({ sold: -1 }).lean() });
+}));
+
+
+/* ---------- admin content CRUD ---------- */
+const bad = (res, msg) => res.status(400).json({ error: msg });
+
+router.post("/admin/products", auth(true), adminOnly, wrap(async (req, res) => {
+  const b = req.body || {};
+  if (!b.name || !b.category || !(Number(b.price) > 0)) return bad(res, "نام، دسته و قیمت لازم است");
+  const slug = b.slug || String(b.name).trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
+  const product = await Product.findOneAndUpdate({ slug }, { $set: { ...b, slug, price: Number(b.price) } }, { new: true, upsert: true });
+  res.status(201).json({ product });
+}));
+
+router.patch("/admin/products/:slug", auth(true), adminOnly, wrap(async (req, res) => {
+  const product = await Product.findOneAndUpdate({ slug: req.params.slug }, { $set: req.body || {} }, { new: true });
+  if (!product) return res.status(404).json({ error: "not found" });
+  res.json({ product });
+}));
+
+router.delete("/admin/products/:slug", auth(true), adminOnly, wrap(async (req, res) => {
+  await Product.deleteOne({ slug: req.params.slug });
+  res.json({ deleted: true });
+}));
+
+router.post("/admin/categories", auth(true), adminOnly, wrap(async (req, res) => {
+  const b = req.body || {};
+  if (!b.name) return bad(res, "نام دسته لازم است");
+  const slug = b.slug || String(b.name).trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-");
+  const category = await Category.findOneAndUpdate({ slug, group: b.group || "primary" }, { $set: { ...b, slug, group: b.group || "primary" } }, { new: true, upsert: true });
+  res.status(201).json({ category });
+}));
+
+router.patch("/admin/categories/:slug", auth(true), adminOnly, wrap(async (req, res) => {
+  const group = req.query.group || (req.body || {}).group || "primary";
+  const category = await Category.findOneAndUpdate({ slug: req.params.slug, group }, { $set: req.body || {} }, { new: true });
+  if (!category) return res.status(404).json({ error: "not found" });
+  res.json({ category });
+}));
+
+router.delete("/admin/categories/:slug", auth(true), adminOnly, wrap(async (req, res) => {
+  await Category.deleteOne({ slug: req.params.slug, group: req.query.group || "primary" });
+  res.json({ deleted: true });
+}));
+
+router.post("/admin/branches", auth(true), adminOnly, wrap(async (req, res) => {
+  const b = req.body || {};
+  if (!b.city || !b.name || !b.address || !b.phone) return bad(res, "شهر، نام، نشانی و تلفن لازم است");
+  const id = b.id || "br-" + Date.now().toString(36);
+  const branch = await Branch.findOneAndUpdate({ id }, { $set: { ...b, id } }, { new: true, upsert: true });
+  res.status(201).json({ branch });
+}));
+
+router.patch("/admin/branches/:id", auth(true), adminOnly, wrap(async (req, res) => {
+  const branch = await Branch.findOneAndUpdate({ id: req.params.id }, { $set: req.body || {} }, { new: true });
+  if (!branch) return res.status(404).json({ error: "not found" });
+  res.json({ branch });
+}));
+
+router.delete("/admin/branches/:id", auth(true), adminOnly, wrap(async (req, res) => {
+  await Branch.deleteOne({ id: req.params.id });
+  res.json({ deleted: true });
+}));
+
+router.post("/admin/reviews", auth(true), adminOnly, wrap(async (req, res) => {
+  const b = req.body || {};
+  if (!b.name || !b.text) return bad(res, "نام و متن نظر لازم است");
+  const id = b.id || "r-" + Date.now().toString(36);
+  const review = await Review.findOneAndUpdate({ id }, { $set: { ...b, id, rating: Number(b.rating || 5) } }, { new: true, upsert: true });
+  res.status(201).json({ review });
+}));
+
+router.patch("/admin/reviews/:id", auth(true), adminOnly, wrap(async (req, res) => {
+  const review = await Review.findOneAndUpdate({ id: req.params.id }, { $set: req.body || {} }, { new: true });
+  if (!review) return res.status(404).json({ error: "not found" });
+  res.json({ review });
+}));
+
+router.delete("/admin/reviews/:id", auth(true), adminOnly, wrap(async (req, res) => {
+  await Review.deleteOne({ id: req.params.id });
+  res.json({ deleted: true });
+}));
+
+router.patch("/admin/settings", auth(true), adminOnly, wrap(async (req, res) => {
+  const current = await settings();
+  const next = { ...current, ...(req.body || {}) };
+  await Setting.findOneAndUpdate({ key: "site" }, { $set: { data: next } }, { upsert: true });
+  res.json({ settings: next });
+}));
+
+router.post("/admin/reset", auth(true), adminOnly, wrap(async (req, res) => {
+  await Setting.deleteOne({ key: "site" });
+  res.json({ reset: true });
 }));
 
 router.use((err, req, res, next) => {

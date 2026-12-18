@@ -68,7 +68,7 @@
         <tr><th>تعداد فروش</th><td>${F.n(p.sold)} عدد</td></tr>
         <tr><th>گارانتی</th><td>ضمانت اصالت و بازگشت ۷ روزه</td></tr>
       </tbody></table>`,
-    rev: data.reviews.map((r) => `<div class="review"><b>${r.name}</b> <span class="meta">${r.city} · ${r.date}</span> ${F.stars(r.rating)}<p>${r.text}</p></div>`).join("")
+    rev: data.reviews.map((r) => `<div class="review"><b>${r.name}</b> <span class="meta">${r.city} · ${F.digits(String(r.date).replace(/-/g, "/"))}</span> ${F.stars(r.rating)}<p>${r.text}</p></div>`).join("")
   };
   const body = document.getElementById("tab-body");
   body.innerHTML = tabs.desc;

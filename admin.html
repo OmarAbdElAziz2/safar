@@ -37,14 +37,36 @@
     <div class="kpis" id="kpis"></div>
     <div class="admin-tabs" id="admin-tabs">
       <button data-t="orders" class="on">سفارش‌ها</button>
+      <button data-t="products">محصولات</button>
+      <button data-t="categories">دسته‌بندی‌ها</button>
+      <button data-t="branches">شعبه‌ها</button>
+      <button data-t="reviews">نظرات</button>
       <button data-t="messages">پیام‌ها</button>
       <button data-t="subs">خبرنامه</button>
-      <button data-t="products">محصولات</button>
+      <button data-t="settings">تنظیمات سایت</button>
     </div>
+    <div class="admin-bar" id="admin-bar"></div>
     <div id="admin-body"></div>
     <p class="admin-note" id="admin-note"></p>
   </div>
 </main>
 
-<script src="js/config.js"></script><script src="js/seed.js"></script><script src="js/api.js"></script><script src="js/site.js"></script><script src="js/admin.js"></script>
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head"><h3 id="modal-title"></h3><button class="modal-x" id="modal-x" aria-label="بستن">×</button></div>
+    <form id="modal-form" novalidate><div class="modal-body" id="modal-body"></div><div class="alert err" id="modal-err"></div>
+      <div class="modal-foot"><button type="button" class="btn btn-line" id="modal-cancel">انصراف</button><button type="submit" class="btn btn-amber" id="modal-save">ذخیره</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="confirm" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" style="max-width:420px">
+    <div class="modal-head"><h3 id="confirm-title">حذف شود؟</h3></div>
+    <div class="modal-body"><p id="confirm-text" class="prose"></p></div>
+    <div class="modal-foot"><button class="btn btn-line" id="confirm-no">انصراف</button><button class="btn btn-danger" id="confirm-yes">حذف</button></div>
+  </div>
+</div>
+
+<script src="js/config.js"></script><script src="js/seed.js"></script><script src="js/images.js"></script><script src="js/api.js"></script><script src="js/site.js"></script><script src="js/admin.js"></script>
 </body></html>

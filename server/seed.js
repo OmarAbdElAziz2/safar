@@ -14,6 +14,7 @@ const Order = require("./models/Order");
 const Message = require("./models/Message");
 const Subscriber = require("./models/Subscriber");
 const User = require("./models/User");
+const Setting = require("./models/Setting");
 
 const DEMO = { name: "نگار محمدی", email: "demo@safar.shop", password: "safar1234", role: "customer", phone: "0912 345 6789", city: "تهران", address: "خیابان ولیعصر، کوچه بهار، پلاک ۱۴" };
 const ADMIN = { name: "مدیر فروشگاه", email: "admin@safar.shop", password: "admin1234", role: "admin", phone: "021 9100 6784", city: "تهران" };
@@ -46,6 +47,8 @@ async function main() {
   await Product.bulkWrite(seed.products.map((p) => ({
     updateOne: { filter: { slug: p.slug }, update: { $set: p }, upsert: true }
   })));
+
+  await Setting.findOneAndUpdate({ key: "site" }, { $set: { data: seed.site } }, { upsert: true });
 
   for (const u of [DEMO, ADMIN]) {
     const existing = await User.findOne({ email: u.email });
@@ -96,7 +99,8 @@ async function main() {
     orders: await Order.countDocuments(),
     messages: await Message.countDocuments(),
     subscribers: await Subscriber.countDocuments(),
-    users: await User.countDocuments()
+    users: await User.countDocuments(),
+    settings: await Setting.countDocuments()
   };
   console.log("[seed] done", counts);
   console.log("[seed] customer:", DEMO.email, "/", DEMO.password);

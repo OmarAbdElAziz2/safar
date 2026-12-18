@@ -3,12 +3,12 @@
   const data = await API.getSite();
   S.renderChrome(data);
   document.getElementById("contact-info").innerHTML =
-    `تلفن: ${data.site.phoneFa}<br>ایمیل: ${data.site.email}<br>ساعات کاری: ${data.site.hours}<br>نشانی دفتر مرکزی: ${data.site.address}`;
+    `تلفن: <span dir="ltr">${F.phone(data.site.phone || data.site.phoneFa)}</span><br>ایمیل: ${data.site.email}<br>ساعات کاری: ${data.site.hours}<br>نشانی دفتر مرکزی: ${data.site.address}`;
   document.getElementById("branches").innerHTML = data.branches.map((b) => `
     <div class="branch">
       <span class="ic">${S.I.pin}</span>
       <div><b>${b.name} — ${b.city}</b>
-        <p>${b.address}<br>تلفن: ${b.phone}<br>${b.hours}</p>
+        <p>${b.address}<br>تلفن: <span dir="ltr">${F.phone(b.phone)}</span><br>${b.hours}</p>
       </div>
     </div>`).join("");
 

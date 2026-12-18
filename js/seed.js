@@ -45,8 +45,8 @@ window.SAFAR_SEED = (function () {
 
   const heroSlides = [
     { id: "h1", title: "سوغات اصل ایرانی", subtitle: "یک تکه از فرهنگ و طعم ایران", text: "لوازم سوغات خراسان، صنایع دستی و هدایا از سراسر ایران، با ضمانت اصالت و بسته‌بندی هدیه.", cta: "مشاهده محصولات", href: "shop.html", image: "img/samovar-1.jpg", align: "right" },
-    { id: "h2", title: "فرش و گلیم دستباف", subtitle: "نقش‌هایی که از خانه‌ها می‌آیند", text: "گلیم و فرش دستباف تبریز، کاشان و شیراز؛ هر تکه با شناسنامه و گواهی اصالت.", cta: "دیدن فرش و گلیم", href: "shop.html?category=carpet", image: "img/rug-2.jpg", align: "right" },
-    { id: "h3", title: "سوغات شهرهای ایران", subtitle: "از تبریز تا اصفهان و شیراز", text: "سبدهای سوغات شهربه‌شهر؛ آنچه از هر شهر باید در چمدان برگردد.", cta: "سوغات شهرها", href: "shop.html?group=city", image: "img/mosque.jpg", align: "right" }
+    { id: "h2", title: "فرش و گلیم دستباف", subtitle: "نقش‌هایی که از خانه‌های ایران می‌آیند", text: "گلیم و فرش دستباف تبریز، کاشان و شیراز؛ هر تکه با شناسنامه و گواهی اصالت.", cta: "دیدن فرش و گلیم", href: "shop.html?category=carpet", image: "img/rug-2.jpg", align: "right" },
+    { id: "h3", title: "سوغات شهرهای ایران", subtitle: "از تبریز تا اصفهان و شیراز", text: "سبد سوغات هر شهر؛ آنچه باید از سفر در چمدان برگردد.", cta: "سوغات شهرها", href: "shop.html?group=city", image: "img/mosque.jpg", align: "right" }
   ];
 
   const categories = [
@@ -70,7 +70,7 @@ window.SAFAR_SEED = (function () {
 
   const banners = [
     { key: "city", title: "سوغات شهرهای ایران", subtitle: "از تبریز تا اصفهان، هدیه‌ای از هر شهر", cta: "مشاهده شهرها", href: "shop.html?group=city", image: "img/dome-sunset.jpg", theme: "dark" },
-    { key: "gift", title: "بج‌های هدیه", subtitle: "انتخابی خاص برای عزیزانتان", cta: "مشاهده هدایا", href: "shop.html?category=gifts", image: "img/cookies.jpg", theme: "cream" },
+    { key: "gift", title: "بسته‌های هدیه", subtitle: "انتخابی خاص برای عزیزانتان", cta: "مشاهده هدایا", href: "shop.html?category=gifts", image: "img/cookies.jpg", theme: "cream" },
     { key: "saffron", title: "زعفران ایرانی", subtitle: "طلای سرخ ایران", cta: "خرید زعفران", href: "shop.html?category=saffron", image: "img/saffron-flowers.jpg", theme: "saffron" },
     { key: "wide", title: "سوغات، هدیه‌ای از ایران", subtitle: "برای کسانی که به اصالت و زیبایی ایران اهمیت می‌دهند", cta: "خرید سوغات", href: "shop.html", image: "img/samovar-2.jpg", theme: "wide" }
   ];
