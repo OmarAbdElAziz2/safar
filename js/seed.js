@@ -61,7 +61,7 @@ window.SAFAR_SEED = (function () {
     { slug: "saffron", name: "زعفران", group: "popular", order: 1, image: "img/saffron-jar.jpg" },
     { slug: "nuts", name: "آجیل و خشکبار", group: "popular", order: 2, image: "img/dried-fruit.jpg" },
     { slug: "sweets", name: "شیرینی سنتی", group: "popular", order: 3, image: "img/brittle.jpg" },
-    { slug: "handicrafts", name: "صنایع دستی", group: "popular", order: 4, image: "img/pottery.jpg" },
+    { slug: "handicrafts", name: "صنایع دستی", group: "popular", order: 4, image: "img/wooden-box.jpg" },
     { slug: "carpet", name: "فرش و گلیم", group: "popular", order: 5, image: "img/textile.jpg" },
     { slug: "gifts", name: "هدایا و بسته‌بندی", group: "popular", order: 6, image: "img/cookies.jpg" },
     { slug: "tea-coffee", name: "چای و قهوه", group: "popular", order: 7, image: "img/coffee-beans.jpg" },
@@ -71,7 +71,7 @@ window.SAFAR_SEED = (function () {
   const banners = [
     { key: "city", title: "سوغات شهرهای ایران", subtitle: "از تبریز تا اصفهان، هدیه‌ای از هر شهر", cta: "مشاهده شهرها", href: "shop.html?group=city", image: "img/dome-sunset.jpg", theme: "dark" },
     { key: "gift", title: "بج‌های هدیه", subtitle: "انتخابی خاص برای عزیزانتان", cta: "مشاهده هدایا", href: "shop.html?category=gifts", image: "img/cookies.jpg", theme: "cream" },
-    { key: "saffron", title: "زعفران ایرانی", subtitle: "طلای سرخ ایران", cta: "خرید زعفران", href: "shop.html?category=saffron", image: "img/saffron-jar.jpg", theme: "saffron" },
+    { key: "saffron", title: "زعفران ایرانی", subtitle: "طلای سرخ ایران", cta: "خرید زعفران", href: "shop.html?category=saffron", image: "img/saffron-flowers.jpg", theme: "saffron" },
     { key: "wide", title: "سوغات، هدیه‌ای از ایران", subtitle: "برای کسانی که به اصالت و زیبایی ایران اهمیت می‌دهند", cta: "خرید سوغات", href: "shop.html", image: "img/samovar-2.jpg", theme: "wide" }
   ];
 

@@ -179,7 +179,8 @@ tr:last-child td{border-bottom:0}
   .hero-copy p{font-size:12.5px;margin:10px 0 16px}
   .hero-prev,.hero-next{display:none}
   .hero-orn{width:70px}
-  .wide-banner{padding:0 24px;min-height:200px}
+  .wide-banner{padding:0 24px;min-height:210px;align-items:flex-end;padding-bottom:26px}
+  .wide-banner:after{background:linear-gradient(0deg,rgba(8,32,31,.96),rgba(8,32,31,.8) 55%,rgba(8,32,31,.25))}
   .wide-banner h3{font-size:21px}
   .footer-main{grid-template-columns:1fr 1fr;gap:24px}
   .footer-bottom{flex-direction:column;align-items:flex-start}
