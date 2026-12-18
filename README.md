@@ -1,7 +1,8 @@
-# SAFAR — Persian souvenirs & gifts (سوغات ایرانی)
+# SAFAR — Iranian souvenirs & gifts (Arabic storefront)
 
-A complete storefront for a Persian souvenir and gift shop: RTL Persian UI, dark-teal and cream
-palette with a Persian ornament motif, real photography, and a real backend.
+A complete storefront for an Iranian souvenir and gift shop, written in Arabic: RTL Arabic UI
+(IBM Plex Sans Arabic), dark-teal and cream palette with a Persian ornament motif, real photography,
+Arabic-Indic numerals via `ar-EG`, and a real backend.
 
 - **Live demo:** https://omarabdelaziz2.github.io/safar/
 - **Customer demo login:** `demo@safar.shop` / `safar1234`
@@ -103,9 +104,10 @@ stock; 3 hero slides; 4 promo banners; 16 category tiles (8 primary + 8 best-sel
 - Photography: Unsplash (free license), downloaded into `img/` so the repo is self-contained.
 - No placeholder shapes or icon stand-ins: every image slot holds a real photograph.
 - The brand, wordmark and ornament are original; nothing is copied from the reference site.
-- The footer of every page credits the work: «طراحی و توسعه Omar Abdelaziz», linked to
-  https://github.com/OmarAbdElAziz2 .
-- Persian copy, numerals, dates and prices follow fa-IR conventions: Persian digits, the Arabic thousands
-  separator (٬), Toman after the amount, Persian comma (،) and semicolon (؛), and phone numbers kept in
-  Latin digits inside a `dir="ltr"` span so they never reorder in an RTL line. No letter-spacing is applied
-  to Persian text; only the Latin wordmark and taglines are tracked.
+- The footer of every page, including the admin dashboard, credits the work:
+  «تصميم وتطوير عمر عبدالعزيز», linked to https://github.com/OmarAbdElAziz2 .
+- The site speaks Arabic about Iranian goods: every user-facing string, product name, category, branch,
+  empty state and validation message is in Modern Standard Arabic. Numerals, dates and prices follow
+  ar-EG conventions (Arabic-Indic digits, the Arabic thousands separator, Toman after the amount);
+  phone numbers stay in Latin digits inside a `dir="ltr"` span so they never reorder in an RTL line.
+  No letter-spacing is applied to Arabic text; only the Latin wordmark and taglines are tracked.

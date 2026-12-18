@@ -83,10 +83,10 @@ try {
   /* 5. checkout */
   await page.goto(BASE + "checkout.html", { waitUntil: "networkidle2" });
   await page.waitForSelector("#checkout-form", { timeout: 15000 });
-  await page.type('input[name="name"]', "نگار محمدی");
+  await page.type('input[name="name"]', "نهاد محمدي");
   await page.type('input[name="phone"]', "09121234567");
   await page.type('input[name="email"]', "demo@safar.shop");
-  await page.type('textarea[name="address"]', "خیابان ولیعصر، کوچه بهار، پلاک ۱۴، واحد ۳");
+  await page.type('textarea[name="address"]', "شارع ولي عصر، حارة بهار، مبنى 14، شقة 3");
   await page.type('input[name="postal"]', "1968714511");
   await shot(page, "4-checkout");
   await Promise.all([page.waitForNavigation({ waitUntil: "networkidle2", timeout: 30000 }), page.click("#co-submit")]);

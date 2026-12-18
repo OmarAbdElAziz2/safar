@@ -88,15 +88,15 @@ router.get("/products/:slug", wrap(async (req, res) => {
 /* ---------- orders ---------- */
 router.post("/orders", wrap(async (req, res) => {
   const { items, customer, payment, note } = req.body || {};
-  if (!Array.isArray(items) || !items.length) return res.status(400).json({ error: "سبد خرید خالی است" });
-  if (!customer || !customer.name || !customer.phone || !customer.address) return res.status(400).json({ error: "اطلاعات گیرنده کامل نیست" });
+  if (!Array.isArray(items) || !items.length) return res.status(400).json({ error: "سلة الشراء فارغة" });
+  if (!customer || !customer.name || !customer.phone || !customer.address) return res.status(400).json({ error: "بيانات المستلم غير مكتملة" });
 
   const slugs = items.map((i) => i.slug);
   const found = await Product.find({ slug: { $in: slugs } });
   const lines = [];
   for (const item of items) {
     const p = found.find((x) => x.slug === item.slug);
-    if (!p) return res.status(400).json({ error: "محصول یافت نشد: " + item.slug });
+    if (!p) return res.status(400).json({ error: "لم نجد المنتج: " + item.slug });
     const qty = Math.max(1, Math.min(Number(item.qty) || 1, 20));
     lines.push({ slug: p.slug, name: p.name, price: p.price, qty, image: p.image });
   }
@@ -121,14 +121,14 @@ router.get("/orders/:code", wrap(async (req, res) => {
 /* ---------- messages + newsletter ---------- */
 router.post("/messages", wrap(async (req, res) => {
   const { name, phone, email, subject, body } = req.body || {};
-  if (!name || !phone || !body) return res.status(400).json({ error: "نام، تلفن و متن پیام لازم است" });
-  const message = await Message.create({ name, phone, email: email || "", subject: subject || "عمومی", body });
+  if (!name || !phone || !body) return res.status(400).json({ error: "الاسم والهاتف ونص الرسالة مطلوبة" });
+  const message = await Message.create({ name, phone, email: email || "", subject: subject || "عام", body });
   res.status(201).json({ message });
 }));
 
 router.post("/newsletter", wrap(async (req, res) => {
   const email = String((req.body || {}).email || "").trim().toLowerCase();
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return res.status(400).json({ error: "ایمیل معتبر نیست" });
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return res.status(400).json({ error: "البريد الإلكتروني غير صحيح" });
   await Subscriber.updateOne({ email }, { $setOnInsert: { email } }, { upsert: true });
   res.status(201).json({ subscribed: true, email });
 }));
@@ -137,7 +137,7 @@ router.post("/newsletter", wrap(async (req, res) => {
 router.post("/auth/login", wrap(async (req, res) => {
   const { email, password } = req.body || {};
   const user = await User.findOne({ email: String(email || "").toLowerCase() });
-  if (!user || !(await user.checkPassword(String(password || "")))) return res.status(401).json({ error: "ایمیل یا رمز عبور درست نیست" });
+  if (!user || !(await user.checkPassword(String(password || "")))) return res.status(401).json({ error: "البريد الإلكتروني أو كلمة المرور غير صحيحة" });
   res.json({ token: sign(user), user: { id: user._id, name: user.name, email: user.email, role: user.role, phone: user.phone, city: user.city, address: user.address } });
 }));
 
@@ -150,8 +150,8 @@ router.get("/auth/me", auth(true), wrap(async (req, res) => {
 
 router.post("/auth/register", wrap(async (req, res) => {
   const { name, email, password } = req.body || {};
-  if (!name || !email || !password || String(password).length < 6) return res.status(400).json({ error: "اطلاعات ناقص است" });
-  if (await User.findOne({ email: String(email).toLowerCase() })) return res.status(409).json({ error: "این ایمیل قبلاً ثبت شده" });
+  if (!name || !email || !password || String(password).length < 6) return res.status(400).json({ error: "البيانات غير مكتملة" });
+  if (await User.findOne({ email: String(email).toLowerCase() })) return res.status(409).json({ error: "هذا البريد مسجّل مسبقًا" });
   const user = await User.create({ name, email, passwordHash: await User.hash(password) });
   res.status(201).json({ token: sign(user), user: { id: user._id, name: user.name, email: user.email, role: user.role } });
 }));
@@ -160,7 +160,7 @@ router.post("/auth/register", wrap(async (req, res) => {
 router.post("/admin/login", wrap(async (req, res) => {
   const { email, password } = req.body || {};
   const user = await User.findOne({ email: String(email || "").toLowerCase(), role: "admin" });
-  if (!user || !(await user.checkPassword(String(password || "")))) return res.status(401).json({ error: "دسترسی مدیریت تأیید نشد" });
+  if (!user || !(await user.checkPassword(String(password || "")))) return res.status(401).json({ error: "لم يتم التحقق من صلاحية الإدارة" });
   res.json({ token: sign(user), user: { name: user.name, email: user.email, role: user.role } });
 }));
 
@@ -185,7 +185,7 @@ router.get("/admin/overview", auth(true), adminOnly, wrap(async (req, res) => {
 router.patch("/admin/orders/:id", auth(true), adminOnly, wrap(async (req, res) => {
   const allowed = ["pending", "confirmed", "shipped", "delivered", "canceled"];
   const status = (req.body || {}).status;
-  if (!allowed.includes(status)) return res.status(400).json({ error: "وضعیت نامعتبر" });
+  if (!allowed.includes(status)) return res.status(400).json({ error: "حالة غير صالحة" });
   const order = await Order.findByIdAndUpdate(req.params.id, { status }, { new: true });
   if (!order) return res.status(404).json({ error: "not found" });
   res.json({ order });
@@ -207,7 +207,7 @@ const bad = (res, msg) => res.status(400).json({ error: msg });
 
 router.post("/admin/products", auth(true), adminOnly, wrap(async (req, res) => {
   const b = req.body || {};
-  if (!b.name || !b.category || !(Number(b.price) > 0)) return bad(res, "نام، دسته و قیمت لازم است");
+  if (!b.name || !b.category || !(Number(b.price) > 0)) return bad(res, "الاسم والقسم والسعر مطلوبة");
   const slug = b.slug || String(b.name).trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
   const product = await Product.findOneAndUpdate({ slug }, { $set: { ...b, slug, price: Number(b.price) } }, { new: true, upsert: true });
   res.status(201).json({ product });
@@ -226,7 +226,7 @@ router.delete("/admin/products/:slug", auth(true), adminOnly, wrap(async (req, r
 
 router.post("/admin/categories", auth(true), adminOnly, wrap(async (req, res) => {
   const b = req.body || {};
-  if (!b.name) return bad(res, "نام دسته لازم است");
+  if (!b.name) return bad(res, "اسم القسم مطلوب");
   const slug = b.slug || String(b.name).trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-");
   const category = await Category.findOneAndUpdate({ slug, group: b.group || "primary" }, { $set: { ...b, slug, group: b.group || "primary" } }, { new: true, upsert: true });
   res.status(201).json({ category });
@@ -246,7 +246,7 @@ router.delete("/admin/categories/:slug", auth(true), adminOnly, wrap(async (req,
 
 router.post("/admin/branches", auth(true), adminOnly, wrap(async (req, res) => {
   const b = req.body || {};
-  if (!b.city || !b.name || !b.address || !b.phone) return bad(res, "شهر، نام، نشانی و تلفن لازم است");
+  if (!b.city || !b.name || !b.address || !b.phone) return bad(res, "المدينة والاسم والعنوان والهاتف مطلوبة");
   const id = b.id || "br-" + Date.now().toString(36);
   const branch = await Branch.findOneAndUpdate({ id }, { $set: { ...b, id } }, { new: true, upsert: true });
   res.status(201).json({ branch });
@@ -265,7 +265,7 @@ router.delete("/admin/branches/:id", auth(true), adminOnly, wrap(async (req, res
 
 router.post("/admin/reviews", auth(true), adminOnly, wrap(async (req, res) => {
   const b = req.body || {};
-  if (!b.name || !b.text) return bad(res, "نام و متن نظر لازم است");
+  if (!b.name || !b.text) return bad(res, "الاسم ونص الرأي مطلوبان");
   const id = b.id || "r-" + Date.now().toString(36);
   const review = await Review.findOneAndUpdate({ id }, { $set: { ...b, id, rating: Number(b.rating || 5) } }, { new: true, upsert: true });
   res.status(201).json({ review });

@@ -30,18 +30,18 @@
     x: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3l-6.6 7.6L21.8 21h-5.6l-4.3-5.6L6.7 21H3.6l7-8L2.6 3h5.7l4 5.2z"/></svg>'
   };
 
-  const nf = new Intl.NumberFormat("fa-IR");
+  const nf = new Intl.NumberFormat("ar-EG");
   const Fmt = {
     n: (v) => nf.format(Math.round(Number(v) || 0)),
     money: (v) => nf.format(Math.round(Number(v) || 0)) + " تومان",
     date: (iso) => {
       try {
-        return new Intl.DateTimeFormat("fa-IR", { dateStyle: "long" }).format(new Date(iso));
+        return new Intl.DateTimeFormat("ar-EG", { dateStyle: "long" }).format(new Date(iso));
       } catch (e) { return ""; }
     },
-    time: (iso) => { try { return new Intl.DateTimeFormat("fa-IR", { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso)); } catch (e) { return ""; } },
+    time: (iso) => { try { return new Intl.DateTimeFormat("ar-EG", { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso)); } catch (e) { return ""; } },
     off: (p) => (p.oldPrice && p.oldPrice > p.price ? Math.round((1 - p.price / p.oldPrice) * 100) : 0),
-    digits: (v) => String(v == null ? "" : v).replace(/[0-9]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]),
+    digits: (v) => String(v == null ? "" : v).replace(/[0-9]/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)]),
     phone: (v) => Fmt.digits(String(v || "").replace(/\s+/g, " ")),
     stars: (rating) => {
       let out = '<span class="stars">';
@@ -95,9 +95,9 @@
     return `<article class="product-card">
       <a class="pc-media" href="product.html?slug=${encodeURIComponent(p.slug)}">
         <img src="${p.image}" alt="${p.name}" loading="lazy">
-        ${off ? `<span class="pc-badge">${Fmt.n(off)}٪</span>` : (p.tags && p.tags[0] === "تازه" ? '<span class="pc-badge new">جدید</span>' : "")}
+        ${off ? `<span class="pc-badge">${Fmt.n(off)}٪</span>` : (p.tags && p.tags[0] === "طازج" ? '<span class="pc-badge new">جديد</span>' : "")}
       </a>
-      <button class="pc-fav" aria-label="افزودن به علاقه‌مندی‌ها">${I.heart}</button>
+      <button class="pc-fav" aria-label="أضف إلى المفضّلة">${I.heart}</button>
       <div class="pc-body">
         <a class="pc-name" href="product.html?slug=${encodeURIComponent(p.slug)}">${p.name}</a>
         <div class="pc-sub">${p.subtitle || ""}</div>
@@ -118,9 +118,9 @@
       btn.addEventListener("click", (e) => {
         e.preventDefault();
         const slug = btn.dataset.add;
-        const p = products.find((x) => x.slug === slug) || { slug, name: "محصول", price: 0, image: "" };
+        const p = products.find((x) => x.slug === slug) || { slug, name: "منتج", price: 0, image: "" };
         Cart.add(p, 1);
-        toast(`«${p.name}» به سبد خرید اضافه شد`);
+        toast(`أُضيف «${p.name}» إلى السلة`);
       });
     });
     document.querySelectorAll(".pc-fav").forEach((btn) => btn.addEventListener("click", () => btn.classList.toggle("on")));
@@ -131,17 +131,17 @@
     const top = document.getElementById("topbar");
     if (top) top.innerHTML = `<div class="container">
       <div class="topbar-meta">
-        <span>امروز، ${new Intl.DateTimeFormat("fa-IR", { weekday: "long", day: "numeric", month: "long" }).format(new Date())}</span>
+        <span>اليوم، ${new Intl.DateTimeFormat("ar-EG", { weekday: "long", day: "numeric", month: "long" }).format(new Date())}</span>
         <span class="topbar-sep"></span>
         <span dir="ltr">${I.phone} ${Fmt.phone(site.phone || site.phoneFa)}</span>
       </div>
       <div class="topbar-links">
-        <a href="order.html">پیگیری سفارش</a>
-        <a href="contact.html">تماس با ما</a>
-        <a href="about.html">درباره ما</a>
+        <a href="order.html">تتبّع الطلب</a>
+        <a href="contact.html">اتصل بنا</a>
+        <a href="about.html">من نحن</a>
         <span class="topbar-sep"></span>
         <a href="login.html" id="account-link">${I.user} حساب من</a>
-        <a href="cart.html">${I.cart} سبد خرید</a>
+        <a href="cart.html">${I.cart} سلة الشراء</a>
       </div>
     </div>`;
 
@@ -156,14 +156,14 @@
       </a>
       <form class="search" role="search" id="search-form">
         <button type="submit" aria-label="جستجو">${I.search}</button>
-        <input type="search" name="q" placeholder="جستجو در محصولات، سوغات شهرها و هدایا…" aria-label="جستجو">
+        <input type="search" name="q" placeholder="ابحث في المنتجات وتذكارات المدن والهدايا…" aria-label="بحث">
       </form>
       <div class="header-actions">
         <a class="cart-btn" href="cart.html">
           <span class="cart-ico">${I.cart}<span class="cart-count" data-cart-count>۰</span></span>
-          <span>سبد خرید</span>
+          <span>سلة الشراء</span>
         </a>
-        <a class="user-btn" href="login.html" aria-label="حساب کاربری">${I.user}</a>
+        <a class="user-btn" href="login.html" aria-label="حسابي">${I.user}</a>
       </div>
     </div>`;
 
@@ -172,7 +172,7 @@
       <ul class="nav-list">
         ${site.nav.map((n) => `<li><a href="${n.href}" class="${n.active ? "active" : ""}">${n.label}${n.label === "تازه‌ها" ? '<span class="new-dot"></span>' : ""}</a></li>`).join("")}
       </ul>
-      <a class="all-cats" href="shop.html">همه دسته‌بندی‌ها ${I.arrowLeft}</a>
+      <a class="all-cats" href="shop.html">كل الأقسام ${I.arrowLeft}</a>
     </div>`;
 
     const foot = document.getElementById("footer");
@@ -181,11 +181,11 @@
         <div class="footer-main">
           ${site.footer.map((col) => `<div><h4>${col.title}</h4><ul>${col.links.map((l) => `<li><a href="${l.href}">${l.label}</a></li>`).join("")}</ul></div>`).join("")}
           <div class="newsletter">
-            <h4>خبرنامه</h4>
-            <p>با عضویت در خبرنامه، از تخفیف‌ها و محصولات جدید مطلع شوید.</p>
+            <h4>النشرة البريدية</h4>
+            <p>اشترك في النشرة لتصلك التخفيضات وأحدث المنتجات.</p>
             <form id="newsletter-form">
-              <input type="email" required placeholder="ایمیل شما" aria-label="ایمیل">
-              <button type="submit">عضویت</button>
+              <input type="email" required placeholder="بريدك الإلكتروني" aria-label="البريد الإلكتروني">
+              <button type="submit">اشتراك</button>
             </form>
             <div class="hint" id="newsletter-msg" style="color:#8fd6b4"></div>
           </div>
@@ -199,8 +199,8 @@
           </div>
         </div>
         <div class="footer-bottom">
-          <span>کلیه حقوق مادی و معنوی این سایت متعلق به ${site.brand} است.</span>
-          <span>طراحی و توسعه <a href="https://github.com/OmarAbdElAziz2" target="_blank" rel="noopener">Omar Abdelaziz</a></span>
+          <span>جميع الحقوق المادية والمعنوية لهذا الموقع محفوظة لـ ${site.brand}.</span>
+          <span>تصميم وتطوير <a href="https://github.com/OmarAbdElAziz2" target="_blank" rel="noopener">عمر عبدالعزيز</a></span>
         </div>
       </div>`;
 
@@ -211,8 +211,8 @@
     if (nf2) nf2.addEventListener("submit", async (e) => {
       e.preventDefault();
       const email = new FormData(nf2).get("email").trim();
-      try { await API.subscribe(email); document.getElementById("newsletter-msg").textContent = "عضویت شما ثبت شد. ممنون!"; nf2.reset(); }
-      catch (err) { document.getElementById("newsletter-msg").textContent = "ثبت نشد، دوباره تلاش کنید."; }
+      try { await API.subscribe(email); document.getElementById("newsletter-msg").textContent = "تم تسجيل اشتراكك، شكرًا لك."; nf2.reset(); }
+      catch (err) { document.getElementById("newsletter-msg").textContent = "لم يتم التسجيل، حاول مرة أخرى."; }
     });
 
     const acc = document.getElementById("account-link");

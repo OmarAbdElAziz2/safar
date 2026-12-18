@@ -1,0 +1,10 @@
+import puppeteer from "puppeteer-core";
+const BASE = (process.argv[2] || "").replace(/\/?$/, "/");
+const b = await puppeteer.launch({ executablePath: "/usr/bin/google-chrome", headless: "new", args: ["--no-sandbox"] });
+const p = await b.newPage();
+p.on("pageerror", (e) => console.log("PAGEERROR:", e.message.slice(0, 200)));
+p.on("console", (m) => { if (m.type() === "error") console.log("CONSOLE:", m.text().slice(0, 200)); });
+await p.goto(BASE, { waitUntil: "networkidle2" });
+await new Promise((r) => setTimeout(r, 1200));
+console.log(await p.evaluate(() => ({ footer: !!document.querySelector(".footer-bottom"), cards: document.querySelectorAll(".product-card").length, text: document.body.innerText.slice(0, 120) })));
+await b.close();

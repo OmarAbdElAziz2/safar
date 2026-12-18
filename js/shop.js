@@ -11,9 +11,9 @@
   };
   const title = document.getElementById("shop-title");
   const sub = document.getElementById("shop-sub");
-  if (state.q) { title.textContent = `نتیجه جستجو: «${state.q}»`; sub.textContent = "محصولات مطابق با جستجوی شما"; }
-  else if (state.group === "city") { title.textContent = "سوغات شهرهای ایران"; sub.textContent = "از تبریز تا اصفهان و شیراز؛ سوغات هر شهر را انتخاب کنید"; }
-  else if (state.category) { title.textContent = catName(state.category); sub.textContent = "محصولات دسته " + catName(state.category); }
+  if (state.q) { title.textContent = `نتائج البحث: «${state.q}»`; sub.textContent = "منتجات مطابقة لبحثك"; }
+  else if (state.group === "city") { title.textContent = "تذكارات مدن إيران"; sub.textContent = "من تبريز إلى أصفهان وشيراز؛ اختر تذكار مدينتك"; }
+  else if (state.category) { title.textContent = catName(state.category); sub.textContent = "منتجات قسم " + catName(state.category); }
   document.getElementById("crumb-now").textContent = title.textContent;
 
   async function render() {
@@ -28,7 +28,7 @@
     const counts = {};
     (all.products || []).forEach((p) => { counts[p.category] = (counts[p.category] || 0) + 1; });
     document.getElementById("filter-cats").innerHTML =
-      `<li><a href="shop.html" class="${!state.category ? "active" : ""}">همه محصولات <span>${F.n((all.products || []).length)}</span></a></li>` +
+      `<li><a href="shop.html" class="${!state.category ? "active" : ""}">كل المنتجات <span>${F.n((all.products || []).length)}</span></a></li>` +
       data.categories.primary.map((c) => `<li><a href="shop.html?category=${c.slug}" class="${state.category === c.slug ? "active" : ""}">${c.name} <span>${F.n(counts[c.slug] || 0)}</span></a></li>`).join("");
 
     document.querySelectorAll("#filter-sort a").forEach((a) => {
@@ -41,12 +41,12 @@
     const chips = document.getElementById("chips");
     if (state.group === "city") {
       const origins = [...new Set((all.products || []).map((p) => p.origin))];
-      chips.innerHTML = `<a class="chip ${!state.origin ? "active" : ""}" href="shop.html?group=city">همه شهرها</a>` +
+      chips.innerHTML = `<a class="chip ${!state.origin ? "active" : ""}" href="shop.html?group=city">كل المدن</a>` +
         origins.map((o) => `<a class="chip ${state.origin === o ? "active" : ""}" href="shop.html?group=city&origin=${encodeURIComponent(o)}">${o.split("،")[0]}</a>`).join("");
       chips.style.display = "flex";
     } else chips.style.display = "none";
 
-    document.getElementById("count").textContent = `${F.n(list.length)} محصول`;
+    document.getElementById("count").textContent = `${F.n(list.length)} منتجًا`;
     document.getElementById("shop-grid").innerHTML = list.map(S.productCard).join("");
     document.getElementById("shop-empty").style.display = list.length ? "none" : "block";
     S.bindAddButtons(list);

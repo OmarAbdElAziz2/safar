@@ -15,8 +15,8 @@
   const slugify = (s) => String(s || "").trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "item-" + uid().slice(-4);
 
   const USERS = [
-    { id: "u-demo", name: "نگار محمدی", email: "demo@safar.shop", password: "safar1234", phone: "0912 345 6789", city: "تهران", address: "خیابان ولیعصر، کوچه بهار، پلاک ۱۴", role: "customer" },
-    { id: "u-admin", name: "مدیر فروشگاه", email: "admin@safar.shop", password: "admin1234", phone: "021 9100 6784", role: "admin" }
+    { id: "u-demo", name: "نهاد محمدي", email: "demo@safar.shop", password: "safar1234", phone: "0912 345 6789", city: "طهران", address: "شارع ولي عصر، حارة بهار، مبنى 14", role: "customer" },
+    { id: "u-admin", name: "مدير المتجر", email: "admin@safar.shop", password: "admin1234", phone: "021 9100 6784", role: "admin" }
   ];
   const token = (u) => btoa(unescape(encodeURIComponent(JSON.stringify({ id: u.id, email: u.email, role: u.role, name: u.name, exp: Date.now() + 864e5 }))));
   const fromToken = (t) => { try { const o = JSON.parse(decodeURIComponent(escape(atob(t)))); return o.exp > Date.now() ? o : null; } catch (e) { return null; } };
@@ -78,42 +78,42 @@
   const v = {
     product: (d) => {
       const e = [];
-      if (!d.name || d.name.trim().length < 3) e.push("نام محصول را کامل بنویسید");
-      if (!d.category) e.push("دسته‌بندی را انتخاب کنید");
-      if (!(Number(d.price) > 0)) e.push("قیمت باید عددی بزرگ‌تر از صفر باشد");
-      if (d.oldPrice && Number(d.oldPrice) < Number(d.price)) e.push("قیمت قبل از تخفیف نباید از قیمت فعلی کمتر باشد");
-      if (d.rating !== undefined && d.rating !== "" && (Number(d.rating) < 0 || Number(d.rating) > 5)) e.push("امتیاز باید بین ۰ تا ۵ باشد");
-      if (d.stock !== undefined && d.stock !== "" && Number(d.stock) < 0) e.push("موجودی نمی‌تواند منفی باشد");
-      if (!d.image) e.push("یک تصویر برای محصول انتخاب کنید");
+      if (!d.name || d.name.trim().length < 3) e.push("اكتب اسم المنتج كاملًا");
+      if (!d.category) e.push("اختر القسم");
+      if (!(Number(d.price) > 0)) e.push("يجب أن يكون السعر أكبر من صفر");
+      if (d.oldPrice && Number(d.oldPrice) < Number(d.price)) e.push("لا يجوز أن يكون السعر قبل الخصم أقل من السعر الحالي");
+      if (d.rating !== undefined && d.rating !== "" && (Number(d.rating) < 0 || Number(d.rating) > 5)) e.push("يجب أن يكون التقييم بين 0 و 5");
+      if (d.stock !== undefined && d.stock !== "" && Number(d.stock) < 0) e.push("لا يمكن أن يكون المخزون سالبًا");
+      if (!d.image) e.push("اختر صورة للمنتج");
       return e;
     },
     category: (d) => {
       const e = [];
-      if (!d.name || d.name.trim().length < 2) e.push("نام دسته را بنویسید");
-      if (!d.image) e.push("یک تصویر برای دسته انتخاب کنید");
+      if (!d.name || d.name.trim().length < 2) e.push("اكتب اسم القسم");
+      if (!d.image) e.push("اختر صورة للقسم");
       return e;
     },
     branch: (d) => {
       const e = [];
-      if (!d.city || !d.city.trim()) e.push("شهر را بنویسید");
-      if (!d.name || d.name.trim().length < 3) e.push("نام شعبه را بنویسید");
-      if (!d.address || d.address.trim().length < 10) e.push("نشانی شعبه را کامل بنویسید");
-      if (!d.phone || d.phone.trim().length < 8) e.push("شماره تماس شعبه را بنویسید");
+      if (!d.city || !d.city.trim()) e.push("اكتب المدينة");
+      if (!d.name || d.name.trim().length < 3) e.push("اكتب اسم الفرع");
+      if (!d.address || d.address.trim().length < 10) e.push("اكتب عنوان الفرع كاملًا");
+      if (!d.phone || d.phone.trim().length < 8) e.push("اكتب رقم هاتف الفرع");
       return e;
     },
     review: (d) => {
       const e = [];
-      if (!d.name || d.name.trim().length < 3) e.push("نام نظر‌دهنده را بنویسید");
-      if (!d.text || d.text.trim().length < 10) e.push("متن نظر را کامل بنویسید");
-      if (!(Number(d.rating) >= 1 && Number(d.rating) <= 5)) e.push("امتیاز را بین ۱ تا ۵ انتخاب کنید");
+      if (!d.name || d.name.trim().length < 3) e.push("اكتب اسم صاحب الرأي");
+      if (!d.text || d.text.trim().length < 10) e.push("اكتب نص الرأي كاملًا");
+      if (!(Number(d.rating) >= 1 && Number(d.rating) <= 5)) e.push("اختر تقييمًا بين 1 و 5");
       return e;
     },
     settings: (d) => {
       const e = [];
-      if (!d.brand || d.brand.trim().length < 2) e.push("نام فروشگاه را بنویسید");
-      if (!d.phone || d.phone.trim().length < 7) e.push("شماره تماس را بنویسید");
-      if (!d.address || d.address.trim().length < 10) e.push("نشانی را کامل بنویسید");
-      if (d.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) e.push("ایمیل معتبر نیست");
+      if (!d.brand || d.brand.trim().length < 2) e.push("اكتب اسم المتجر");
+      if (!d.phone || d.phone.trim().length < 7) e.push("اكتب رقم الهاتف");
+      if (!d.address || d.address.trim().length < 10) e.push("اكتب العنوان كاملًا");
+      if (d.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) e.push("البريد الإلكتروني غير صحيح");
       return e;
     }
   };
@@ -195,7 +195,7 @@
 
     login: (email, password) => withFallback(() => {
       const u = USERS.find((x) => x.email.toLowerCase() === String(email).toLowerCase() && x.password === password);
-      if (!u) throw new Error("ایمیل یا رمز عبور درست نیست");
+      if (!u) throw new Error("البريد الإلكتروني أو كلمة المرور غير صحيحة");
       return { token: token(u), user: { id: u.id, name: u.name, email: u.email, role: u.role, phone: u.phone, city: u.city, address: u.address } };
     }, "/auth/login", { method: "POST", body: { email, password } }),
 
@@ -207,7 +207,7 @@
 
     adminLogin: (email, password) => withFallback(() => {
       const u = USERS.find((x) => x.role === "admin" && x.email.toLowerCase() === String(email).toLowerCase() && x.password === password);
-      if (!u) throw new Error("دسترسی مدیریت تأیید نشد");
+      if (!u) throw new Error("لم يتم التحقق من صلاحية الإدارة");
       return { token: token(u), user: { name: u.name, email: u.email, role: u.role } };
     }, "/admin/login", { method: "POST", body: { email, password } }),
 

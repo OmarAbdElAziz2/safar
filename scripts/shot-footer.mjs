@@ -1,0 +1,12 @@
+import puppeteer from "puppeteer-core";
+const BASE = (process.argv[2] || "").replace(/\/?$/, "/");
+const b = await puppeteer.launch({ executablePath: "/usr/bin/google-chrome", headless: "new", args: ["--no-sandbox", "--hide-scrollbars"] });
+const p = await b.newPage();
+await p.setViewport({ width: 1440, height: 900 });
+await p.goto(BASE, { waitUntil: "networkidle2" });
+await new Promise((r) => setTimeout(r, 900));
+const box = await p.evaluate(() => { const f = document.querySelector(".footer-bottom"); f.scrollIntoView({ block: "center" }); return null; });
+await new Promise((r) => setTimeout(r, 500));
+await p.screenshot({ path: "/downloads/footer-credit.png" });
+await b.close();
+console.log("ok");

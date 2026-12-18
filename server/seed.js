@@ -16,8 +16,8 @@ const Subscriber = require("./models/Subscriber");
 const User = require("./models/User");
 const Setting = require("./models/Setting");
 
-const DEMO = { name: "نگار محمدی", email: "demo@safar.shop", password: "safar1234", role: "customer", phone: "0912 345 6789", city: "تهران", address: "خیابان ولیعصر، کوچه بهار، پلاک ۱۴" };
-const ADMIN = { name: "مدیر فروشگاه", email: "admin@safar.shop", password: "admin1234", role: "admin", phone: "021 9100 6784", city: "تهران" };
+const DEMO = { name: "نهاد محمدي", email: "demo@safar.shop", password: "safar1234", role: "customer", phone: "0912 345 6789", city: "طهران", address: "شارع ولي عصر، حارة بهار، مبنى 14" };
+const ADMIN = { name: "مدير المتجر", email: "admin@safar.shop", password: "admin1234", role: "admin", phone: "021 9100 6784", city: "طهران" };
 
 async function main() {
   const reset = process.argv.includes("--reset");
@@ -70,17 +70,17 @@ async function main() {
       return { code: "SF-" + Math.floor(100000 + Math.random() * 899999), customer, items, subtotal, shipping, total: subtotal + shipping, status, payment, createdAt: d, updatedAt: d };
     };
     await Order.create([
-      mk(items1, { name: "نگار محمدی", phone: "09121234567", email: DEMO.email, city: "تهران", address: "خیابان ولیعصر، کوچه بهار، پلاک ۱۴" }, "delivered", 6, "online"),
-      mk(items2, { name: "سعید رحیمی", phone: "09351112233", email: "saeed@example.com", city: "شیراز", address: "خیابان زند، کوچه مشیر، پلاک ۸" }, "shipped", 2, "online"),
-      mk(items3, { name: "مریم کاظمی", phone: "09131234567", email: "maryam@example.com", city: "اصفهان", address: "میدان نقش جهان، خیابان حافظ، پلاک ۲۲" }, "pending", 0, "cod")
+      mk(items1, { name: "نهاد محمدي", phone: "09121234567", email: DEMO.email, city: "طهران", address: "شارع ولي عصر، حارة بهار، مبنى 14" }, "delivered", 6, "online"),
+      mk(items2, { name: "سعيد رحيمي", phone: "09351112233", email: "saeed@example.com", city: "شيراز", address: "شارع زند، حارة مشير، مبنى 8" }, "shipped", 2, "online"),
+      mk(items3, { name: "مريم كاظمي", phone: "09131234567", email: "maryam@example.com", city: "أصفهان", address: "ميدان نقش جهان، شارع حافظ، مبنى 22" }, "pending", 0, "cod")
     ]);
     console.log("[seed] sample orders created");
   }
 
   if (await Message.countDocuments() === 0) {
     await Message.create([
-      { name: "امیر توکلی", phone: "09151112233", email: "amir@example.com", subject: "سفارش عمده و سازمانی", body: "سلام، برای ۸۰ بسته هدیه سازمانی قیمت و زمان ارسال می‌خواستم.", status: "new" },
-      { name: "زهرا نیک‌پور", phone: "09361114455", email: "zahra@example.com", subject: "سوال درباره محصولات", body: "زعفران سرگل قائنات بسته ۵ گرمی هم دارید؟", status: "new" }
+      { name: "أمير توكلي", phone: "09151112233", email: "amir@example.com", subject: "طلب بالجملة أو هدايا مؤسسية", body: "السلام عليكم، أريد سعرًا وموعدًا لتوريد 80 علبة هدية مؤسسية.", status: "new" },
+      { name: "زهراء نيكبور", phone: "09361114455", email: "zahra@example.com", subject: "سؤال عن المنتجات", body: "هل يتوفر زعفران سرغل قائنات في عبوة 5 غرامات؟", status: "new" }
     ]);
     console.log("[seed] sample messages created");
   }

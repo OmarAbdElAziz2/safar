@@ -26,7 +26,7 @@
   data.heroSlides.forEach((s, i) => {
     const b = document.createElement("button");
     b.className = i === 0 ? "active" : "";
-    b.setAttribute("aria-label", "اسلاید " + (i + 1));
+    b.setAttribute("aria-label", "الشريحة " + (i + 1));
     b.addEventListener("click", () => go(i));
     dots.appendChild(b);
   });

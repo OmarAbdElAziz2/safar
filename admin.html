@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>پنل مدیریت | SAFAR</title>
+<title>لوحة التحكم | SAFAR</title>
 <link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/pages.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23103a38'/><path d='M16 6l3 6 6.5 1-4.7 4.6 1.2 6.4L16 21l-6 3 1.2-6.4L6.5 13 13 12z' fill='%23e2a33e'/></svg>">
 </head>
@@ -12,8 +12,8 @@
     <div class="brand" style="gap:10px"><span class="brand-text"><span class="brand-name" style="color:#fdf8ee;font-size:21px">SAFAR</span><span class="brand-tag">ADMIN</span></span></div>
     <div class="who" id="admin-who"></div>
     <div style="display:flex;gap:10px;align-items:center">
-      <a class="btn btn-sm btn-line" href="index.html" style="background:transparent;color:#fdf8ee;border-color:rgba(255,255,255,.28)">مشاهده سایت</a>
-      <button class="btn btn-sm btn-amber" id="admin-logout" style="display:none">خروج</button>
+      <a class="btn btn-sm btn-line" href="index.html" style="background:transparent;color:#fdf8ee;border-color:rgba(255,255,255,.28)">عرض الموقع</a>
+      <button class="btn btn-sm btn-amber" id="admin-logout" style="display:none">تسجيل الخروج</button>
     </div>
   </div>
 </div>
@@ -21,29 +21,29 @@
 <main class="container">
   <div class="auth-wrap" id="admin-gate">
     <div class="auth-card">
-      <h1>ورود به پنل مدیریت</h1>
-      <p class="sub">فقط مدیر فروشگاه به این صفحه دسترسی دارد</p>
+      <h1>الدخول إلى لوحة التحكم</h1>
+      <p class="sub">هذه الصفحة لمدير المتجر فقط</p>
       <div class="alert err" id="a-err"></div>
       <form id="admin-form">
-        <div class="field"><label>ایمیل مدیر</label><input name="email" type="email" required placeholder="admin@safar.shop" style="direction:ltr;text-align:left"></div>
-        <div class="field"><label>رمز عبور</label><input name="password" type="password" required placeholder="••••••••" style="direction:ltr;text-align:left"></div>
-        <button class="btn btn-dark" type="submit">ورود به پنل</button>
+        <div class="field"><label>بريد المدير</label><input name="email" type="email" required placeholder="admin@safar.shop" style="direction:ltr;text-align:left"></div>
+        <div class="field"><label>كلمة المرور</label><input name="password" type="password" required placeholder="••••••••" style="direction:ltr;text-align:left"></div>
+        <button class="btn btn-dark" type="submit">دخول اللوحة</button>
       </form>
-      <div class="demo-box">حساب مدیر نمایشی:<br>ایمیل <code>admin@safar.shop</code> · رمز <code>admin1234</code></div>
+      <div class="demo-box">حساب المدير التجريبي:<br>البريد <code>admin@safar.shop</code> · كلمة المرور <code>admin1234</code></div>
     </div>
   </div>
 
   <div id="admin-app" style="display:none">
     <div class="kpis" id="kpis"></div>
     <div class="admin-tabs" id="admin-tabs">
-      <button data-t="orders" class="on">سفارش‌ها</button>
-      <button data-t="products">محصولات</button>
-      <button data-t="categories">دسته‌بندی‌ها</button>
-      <button data-t="branches">شعبه‌ها</button>
-      <button data-t="reviews">نظرات</button>
-      <button data-t="messages">پیام‌ها</button>
-      <button data-t="subs">خبرنامه</button>
-      <button data-t="settings">تنظیمات سایت</button>
+      <button data-t="orders" class="on">الطلبات</button>
+      <button data-t="products">المنتجات</button>
+      <button data-t="categories">الأقسام</button>
+      <button data-t="branches">الفروع</button>
+      <button data-t="reviews">الآراء</button>
+      <button data-t="messages">الرسائل</button>
+      <button data-t="subs">النشرة البريدية</button>
+      <button data-t="settings">إعدادات الموقع</button>
     </div>
     <div class="admin-bar" id="admin-bar"></div>
     <div id="admin-body"></div>
@@ -51,20 +51,27 @@
   </div>
 </main>
 
+<footer class="admin-foot">
+  <div class="container">
+    <span>جميع الحقوق المادية والمعنوية لهذا الموقع محفوظة لـ SAFAR.</span>
+    <span>تصميم وتطوير <a href="https://github.com/OmarAbdElAziz2" target="_blank" rel="noopener">عمر عبدالعزيز</a></span>
+  </div>
+</footer>
+
 <div class="modal" id="modal" hidden>
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-head"><h3 id="modal-title"></h3><button class="modal-x" id="modal-x" aria-label="بستن">×</button></div>
+    <div class="modal-head"><h3 id="modal-title"></h3><button class="modal-x" id="modal-x" aria-label="إغلاق">×</button></div>
     <form id="modal-form" novalidate><div class="modal-body" id="modal-body"></div><div class="alert err" id="modal-err"></div>
-      <div class="modal-foot"><button type="button" class="btn btn-line" id="modal-cancel">انصراف</button><button type="submit" class="btn btn-amber" id="modal-save">ذخیره</button></div>
+      <div class="modal-foot"><button type="button" class="btn btn-line" id="modal-cancel">إلغاء</button><button type="submit" class="btn btn-amber" id="modal-save">حفظ</button></div>
     </form>
   </div>
 </div>
 
 <div class="modal" id="confirm" hidden>
   <div class="modal-card" role="dialog" aria-modal="true" style="max-width:420px">
-    <div class="modal-head"><h3 id="confirm-title">حذف شود؟</h3></div>
+    <div class="modal-head"><h3 id="confirm-title">هل تريد الحذف؟</h3></div>
     <div class="modal-body"><p id="confirm-text" class="prose"></p></div>
-    <div class="modal-foot"><button class="btn btn-line" id="confirm-no">انصراف</button><button class="btn btn-danger" id="confirm-yes">حذف</button></div>
+    <div class="modal-foot"><button class="btn btn-line" id="confirm-no">إلغاء</button><button class="btn btn-danger" id="confirm-yes">حذف</button></div>
   </div>
 </div>
 
