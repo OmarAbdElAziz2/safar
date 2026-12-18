@@ -40,10 +40,10 @@ for (const p of pages) {
   await page.goto(BASE + p, { waitUntil: "networkidle2" });
   await new Promise((r) => setTimeout(r, 500));
   const c = await page.evaluate(() => {
-    const a = [...document.querySelectorAll("a")].find((x) => x.getAttribute("href") === "https://github.com/OmarAbdElAziz2" && x.textContent.includes("عمر عبدالعزيز"));
-    return a ? { text: a.parentElement.textContent.trim(), href: a.getAttribute("href"), target: a.getAttribute("target"), rel: a.getAttribute("rel") } : null;
+    const el = [...document.querySelectorAll(".footer-bottom span")].find((x) => x.textContent.includes("تصميم وتطوير"));
+    return el ? { text: el.textContent.trim(), links: el.querySelectorAll("a").length } : null;
   });
-  if (c && c.text.includes("تصميم وتطوير")) creditPages++;
+  if (c && c.text.includes("تصميم وتطوير: عمر") && c.links === 0) creditPages++;
   else { console.log("!! credit missing on", p, JSON.stringify(c)); fails.push("credit " + p); }
 }
 console.log(`credit pages: ${creditPages}/${pages.length}`);

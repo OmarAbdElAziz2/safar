@@ -90,10 +90,10 @@ await new Promise((r) => setTimeout(r, 700));
 const sitePhone = await page.evaluate(() => (document.querySelector(".topbar") || {}).innerText || "");
 ok("settings change reaches the site header", sitePhone.includes("٩١٠٠٩٩٩٩") || sitePhone.includes("91009999"), sitePhone.replace(/\n/g, " ").slice(0, 60));
 const credit = await page.evaluate(() => {
-  const a = [...document.querySelectorAll(".footer-bottom a")].find((x) => x.textContent.includes("عمر عبدالعزيز"));
-  return a ? { href: a.getAttribute("href"), text: a.parentElement.textContent.trim() } : null;
+  const el = [...document.querySelectorAll(".footer-bottom span")].find((x) => x.textContent.includes("تصميم وتطوير"));
+  return el ? { text: el.textContent.trim(), links: el.querySelectorAll("a").length } : null;
 });
-ok("footer credit with his name and link", Boolean(credit && credit.href === "https://github.com/OmarAbdElAziz2"), JSON.stringify(credit));
+ok("footer credit is plain text, first name only", Boolean(credit && credit.text.includes("تصميم وتطوير: عمر") && credit.links === 0), JSON.stringify(credit));
 const branchOnContact = await (async () => {
   await page.goto(BASE + "contact.html", { waitUntil: "networkidle2" });
   await new Promise((r) => setTimeout(r, 700));

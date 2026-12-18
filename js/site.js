@@ -200,7 +200,7 @@
         </div>
         <div class="footer-bottom">
           <span>جميع الحقوق المادية والمعنوية لهذا الموقع محفوظة لـ ${site.brand}.</span>
-          <span>تصميم وتطوير <a href="https://github.com/OmarAbdElAziz2" target="_blank" rel="noopener">عمر عبدالعزيز</a></span>
+          <span>تصميم وتطوير: عمر</span>
         </div>
       </div>`;
 
