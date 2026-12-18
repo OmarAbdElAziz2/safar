@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ورود به حساب | SAFAR</title>
+<link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/pages.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23103a38'/><path d='M16 6l3 6 6.5 1-4.7 4.6 1.2 6.4L16 21l-6 3 1.2-6.4L6.5 13 13 12z' fill='%23e2a33e'/></svg>">
+</head>
+<body>
+<header class="topbar" id="topbar"></header>
+<header class="header" id="header"></header>
+<nav class="nav" id="nav"></nav>
+<main class="container">
+  <div class="auth-wrap">
+    <div class="auth-card" id="login-card">
+      <h1>ورود به حساب کاربری</h1>
+      <p class="sub">سفارش‌های خود را ببینید و سریع‌تر خرید کنید</p>
+      <div class="alert err" id="l-err"></div>
+      <form id="login-form">
+        <div class="field"><label>ایمیل</label><input name="email" type="email" required placeholder="demo@safar.shop" style="direction:ltr;text-align:left"></div>
+        <div class="field"><label>رمز عبور</label><input name="password" type="password" required placeholder="••••••••" style="direction:ltr;text-align:left"></div>
+        <button class="btn btn-amber" type="submit">ورود</button>
+      </form>
+      <div class="demo-box">
+        حساب نمایشی مشتری:<br>
+        ایمیل <code>demo@safar.shop</code> · رمز <code>safar1234</code>
+      </div>
+    </div>
+    <div class="auth-card" id="account-card" style="display:none;max-width:720px"></div>
+  </div>
+</main>
+<footer class="footer" id="footer"></footer>
+<script src="js/config.js"></script><script src="js/seed.js"></script><script src="js/api.js"></script><script src="js/site.js"></script><script src="js/login.js"></script>
+</body></html>

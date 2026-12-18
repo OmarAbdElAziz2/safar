@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فروشگاه | SAFAR</title>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23103a38'/><path d='M16 6l3 6 6.5 1-4.7 4.6 1.2 6.4L16 21l-6 3 1.2-6.4L6.5 13 13 12z' fill='%23e2a33e'/></svg>">
+</head>
+<body>
+<header class="topbar" id="topbar"></header>
+<header class="header" id="header"></header>
+<nav class="nav" id="nav"></nav>
+
+<div class="page-head">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">صفحه اصلی</a><span>/</span><span id="crumb-now">فروشگاه</span></div>
+    <h1 id="shop-title">همه محصولات</h1>
+    <p id="shop-sub">سوغات، صنایع دستی و هدایا از سراسر ایران</p>
+  </div>
+</div>
+
+<main class="container">
+  <div class="shop-layout">
+    <aside class="filters">
+      <h4>دسته‌بندی‌ها</h4>
+      <ul class="filter-list" id="filter-cats"></ul>
+      <h4 style="margin-top:20px">مرتب‌سازی</h4>
+      <ul class="filter-list" id="filter-sort">
+        <li><a href="#" data-sort="">پیشنهاد ما</a></li>
+        <li><a href="#" data-sort="popular">پرفروش‌ترین</a></li>
+        <li><a href="#" data-sort="cheap">ارزان‌ترین</a></li>
+        <li><a href="#" data-sort="expensive">گران‌ترین</a></li>
+        <li><a href="#" data-sort="rating">بیشترین امتیاز</a></li>
+      </ul>
+    </aside>
+    <div>
+      <div class="chips" id="chips"></div>
+      <div class="shop-toolbar">
+        <span class="count" id="count"></span>
+        <select id="sort-select" aria-label="مرتب‌سازی">
+          <option value="">پیشنهاد ما</option>
+          <option value="popular">پرفروش‌ترین</option>
+          <option value="cheap">ارزان‌ترین</option>
+          <option value="expensive">گران‌ترین</option>
+          <option value="rating">بیشترین امتیاز</option>
+          <option value="newest">تازه‌ها</option>
+        </select>
+      </div>
+      <div class="shop-grid" id="shop-grid"></div>
+      <div class="empty" id="shop-empty" style="display:none"><h3>محصولی پیدا نشد</h3><p>فیلترها را تغییر دهید یا عبارت دیگری جستجو کنید.</p></div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer" id="footer"></footer>
+<script src="js/config.js"></script>
+<script src="js/seed.js"></script>
+<script src="js/api.js"></script>
+<script src="js/site.js"></script>
+<script src="js/shop.js"></script>
+</body>
+</html>
